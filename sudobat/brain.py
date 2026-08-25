@@ -31,7 +31,17 @@ _KEY_FILE = Path(__file__).parent.parent / "state" / ".groq_key"
 _DROP_FILE = Path(__file__).parent.parent / "state" / "groq_key.txt"
 _ENDPOINT = "https://api.groq.com/openai/v1/chat/completions"
 # Il nome del modello Groq puo' cambiare nel tempo: sovrascrivibile con GROQ_MODEL.
-_DEFAULT_MODEL = "llama-3.3-70b-versatile"
+# E' successo il 25/08/2026: Groq ha ritirato TUTTI i Llama generativi e il
+# vecchio default (llama-3.3-70b-versatile) rispondeva 404 model_not_found.
+# Chi ha SudoBat installato puo' rimediare da solo con GROQ_MODEL, senza
+# aspettare un aggiornamento: e' il motivo per cui quella variabile esiste.
+#
+# ⚠️ Provato il 25/08 prima di cambiare: gpt-oss-120b rispetta
+# response_format json_object (SudoBat dipende dal JSON) e con max_tokens 800
+# resta spazio a sufficienza, perche' il ragionamento ne consuma ~150.
+# NON si imposta reasoning_effort "low": abbassandolo il modello ha risposto in
+# inglese invece che in italiano, e qui i testi li legge l'utente.
+_DEFAULT_MODEL = "openai/gpt-oss-120b"
 
 _SYSTEM_PROMPT = (
     "Sei il cervello diagnostico di SudoBat, uno strumento per Batocera.linux. "
